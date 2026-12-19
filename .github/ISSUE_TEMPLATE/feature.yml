@@ -1,0 +1,23 @@
+name: 功能建议 · Feature request
+description: 说明使用场景、现有困难和验收方法。
+title: "[Feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 使用场景
+      description: 你在什么步骤遇到了什么困难？请用虚构示例说明，避免包含私人数据。
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 希望如何改进
+      description: 给出一个可观察的结果或验收示例。
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: 限制和取舍
+      description: 可补充离线运行、调用成本、兼容性或已有解决方法。

@@ -1,0 +1,371 @@
+[
+  {
+    "debate_rounds": 0,
+    "calls": 10,
+    "by_phase": {
+      "P1": 3,
+      "P3": 4,
+      "P5": 2,
+      "P6": 1
+    },
+    "trace": [
+      {
+        "key": "P1:0:n1:1",
+        "reply": {
+          "proposal": "提前同步数据。停写后追平增量并校验，再切换到新库。",
+          "assumptions": [],
+          "risks": [],
+          "steps": [],
+          "open_questions": []
+        }
+      },
+      {
+        "key": "P1:0:n2:1",
+        "reply": {
+          "proposal": "在维护窗口内导出全量快照，恢复到新库后对账再开放写入。",
+          "assumptions": [],
+          "risks": [],
+          "steps": [],
+          "open_questions": []
+        }
+      },
+      {
+        "key": "P1:0:n3:1",
+        "reply": {
+          "proposal": "按租户分批迁移。每批停写、核对余额，再切换该批流量。",
+          "assumptions": [],
+          "risks": [],
+          "steps": [],
+          "open_questions": []
+        }
+      },
+      {
+        "key": "P3:1:n2:1",
+        "reply": {
+          "issues": [
+            {
+              "id": "clock",
+              "severity": "must",
+              "text": "五分钟从何时起算？",
+              "rationale": ""
+            }
+          ],
+          "notes": ""
+        }
+      },
+      {
+        "key": "P3:1:n3:1",
+        "reply": {
+          "issues": [
+            {
+              "id": "rollback",
+              "severity": "must",
+              "text": "校验超时后还能留多久回切？",
+              "rationale": ""
+            }
+          ],
+          "notes": ""
+        }
+      },
+      {
+        "key": "P3:2:n2:1",
+        "reply": {
+          "issues": [],
+          "notes": ""
+        }
+      },
+      {
+        "key": "P3:2:n3:1",
+        "reply": {
+          "issues": [],
+          "notes": ""
+        }
+      },
+      {
+        "key": "P5:1:judge:1",
+        "reply": {
+          "status": "NEED_REVISION",
+          "must_fix": [
+            {
+              "id": "clock",
+              "severity": "must",
+              "text": "五分钟从何时起算？",
+              "rationale": ""
+            },
+            {
+              "id": "rollback",
+              "severity": "must",
+              "text": "校验超时后还能留多久回切？",
+              "rationale": ""
+            }
+          ],
+          "should_fix": [],
+          "disputes": [],
+          "rationale": "缺少计时起点与回切预算。",
+          "question_for_user": ""
+        }
+      },
+      {
+        "key": "P5:2:judge:1",
+        "reply": {
+          "status": "PASS",
+          "must_fix": [],
+          "should_fix": [],
+          "disputes": [],
+          "rationale": "计时起点和回切预算均已写明。",
+          "question_for_user": ""
+        }
+      },
+      {
+        "key": "P6:1:n1:1",
+        "reply": {
+          "proposal": "从停止接收写入开始计时。第 180 秒仍未通过校验就回切，留出 120 秒恢复。",
+          "assumptions": [
+            "演练已证明回切或放行新库可在 120 秒内完成，决策前新库不接收写入。"
+          ],
+          "risks": [
+            "120 秒为本例设定，实际演练不满足时须重新分配窗口。"
+          ],
+          "steps": [
+            "甲冻结写入并开始计时，乙核对增量位点，丙核对余额和记录数。",
+            "180 秒内位点追平且两项核对一致才放行新库，否则恢复旧库写入。",
+            "记录首笔成功写入时间，超过 300 秒即记为演练失败。"
+          ],
+          "open_questions": [],
+          "change_summary": "明确起点、验收指标和回切截止时间。"
+        }
+      }
+    ],
+    "minutes": "# AI Council 会谈纪要\n\n- 会话：`migration`\n- 问题：【离线演示】三人团队迁移数据库，停写最多五分钟。何时必须回滚？\n- 状态：completed\n- 主案作者：n1\n- 最终版本：V2\n- 轮次：2\n\n## 最终方案\n\n从停止接收写入开始计时。第 180 秒仍未通过校验就回切，留出 120 秒恢复。\n\n### 执行步骤\n1. 甲冻结写入并开始计时，乙核对增量位点，丙核对余额和记录数。\n2. 180 秒内位点追平且两项核对一致才放行新库，否则恢复旧库写入。\n3. 记录首笔成功写入时间，超过 300 秒即记为演练失败。\n\n### 前提假设\n- 演练已证明回切或放行新库可在 120 秒内完成，决策前新库不接收写入。\n\n### 风险\n- 120 秒为本例设定，实际演练不满足时须重新分配窗口。\n\n## 收敛过程\n- round 1：必须修改 2，建议 0，分歧 0，改善\n- round 2：必须修改 0，建议 0，分歧 0，改善\n\n---\n"
+  },
+  {
+    "debate_rounds": 2,
+    "calls": 18,
+    "by_phase": {
+      "P1": 3,
+      "P3": 4,
+      "P4": 8,
+      "P5": 2,
+      "P6": 1
+    },
+    "trace": [
+      {
+        "key": "P1:0:n1:1",
+        "reply": {
+          "proposal": "提前同步数据。停写后追平增量并校验，再切换到新库。",
+          "assumptions": [],
+          "risks": [],
+          "steps": [],
+          "open_questions": []
+        }
+      },
+      {
+        "key": "P1:0:n2:1",
+        "reply": {
+          "proposal": "在维护窗口内导出全量快照，恢复到新库后对账再开放写入。",
+          "assumptions": [],
+          "risks": [],
+          "steps": [],
+          "open_questions": []
+        }
+      },
+      {
+        "key": "P1:0:n3:1",
+        "reply": {
+          "proposal": "按租户分批迁移。每批停写、核对余额，再切换该批流量。",
+          "assumptions": [],
+          "risks": [],
+          "steps": [],
+          "open_questions": []
+        }
+      },
+      {
+        "key": "P3:1:n2:1",
+        "reply": {
+          "issues": [
+            {
+              "id": "clock",
+              "severity": "must",
+              "text": "五分钟从何时起算？",
+              "rationale": ""
+            }
+          ],
+          "notes": ""
+        }
+      },
+      {
+        "key": "P3:1:n3:1",
+        "reply": {
+          "issues": [
+            {
+              "id": "rollback",
+              "severity": "must",
+              "text": "校验超时后还能留多久回切？",
+              "rationale": ""
+            }
+          ],
+          "notes": ""
+        }
+      },
+      {
+        "key": "P3:2:n2:1",
+        "reply": {
+          "issues": [],
+          "notes": ""
+        }
+      },
+      {
+        "key": "P3:2:n3:1",
+        "reply": {
+          "issues": [],
+          "notes": ""
+        }
+      },
+      {
+        "key": "P4:1:n2:1#d1",
+        "reply": {
+          "conceded": [],
+          "rebuttals": [],
+          "still_disputed": [
+            {
+              "id": "clock",
+              "severity": "must",
+              "text": "五分钟从何时起算？",
+              "rationale": ""
+            }
+          ]
+        }
+      },
+      {
+        "key": "P4:1:n2:1#d2",
+        "reply": {
+          "conceded": [],
+          "rebuttals": [
+            "计时须含回切，不能把全部 300 秒留给校验。"
+          ],
+          "still_disputed": []
+        }
+      },
+      {
+        "key": "P4:1:n3:1#d1",
+        "reply": {
+          "conceded": [],
+          "rebuttals": [],
+          "still_disputed": [
+            {
+              "id": "rollback",
+              "severity": "must",
+              "text": "校验超时后还能留多久回切？",
+              "rationale": ""
+            }
+          ]
+        }
+      },
+      {
+        "key": "P4:1:n3:1#d2",
+        "reply": {
+          "conceded": [],
+          "rebuttals": [
+            "计时须含回切，不能把全部 300 秒留给校验。"
+          ],
+          "still_disputed": []
+        }
+      },
+      {
+        "key": "P4:2:n2:1#d1",
+        "reply": {
+          "conceded": [
+            "新版明确了时限和回切条件。"
+          ],
+          "rebuttals": [],
+          "still_disputed": []
+        }
+      },
+      {
+        "key": "P4:2:n2:1#d2",
+        "reply": {
+          "conceded": [
+            "新版明确了时限和回切条件。"
+          ],
+          "rebuttals": [],
+          "still_disputed": []
+        }
+      },
+      {
+        "key": "P4:2:n3:1#d1",
+        "reply": {
+          "conceded": [
+            "新版明确了时限和回切条件。"
+          ],
+          "rebuttals": [],
+          "still_disputed": []
+        }
+      },
+      {
+        "key": "P4:2:n3:1#d2",
+        "reply": {
+          "conceded": [
+            "新版明确了时限和回切条件。"
+          ],
+          "rebuttals": [],
+          "still_disputed": []
+        }
+      },
+      {
+        "key": "P5:1:judge:1",
+        "reply": {
+          "status": "NEED_REVISION",
+          "must_fix": [
+            {
+              "id": "clock",
+              "severity": "must",
+              "text": "五分钟从何时起算？",
+              "rationale": ""
+            },
+            {
+              "id": "rollback",
+              "severity": "must",
+              "text": "校验超时后还能留多久回切？",
+              "rationale": ""
+            }
+          ],
+          "should_fix": [],
+          "disputes": [],
+          "rationale": "缺少计时起点与回切预算。",
+          "question_for_user": ""
+        }
+      },
+      {
+        "key": "P5:2:judge:1",
+        "reply": {
+          "status": "PASS",
+          "must_fix": [],
+          "should_fix": [],
+          "disputes": [],
+          "rationale": "计时起点和回切预算均已写明。",
+          "question_for_user": ""
+        }
+      },
+      {
+        "key": "P6:1:n1:1",
+        "reply": {
+          "proposal": "从停止接收写入开始计时。第 180 秒仍未通过校验就回切，留出 120 秒恢复。",
+          "assumptions": [
+            "演练已证明回切或放行新库可在 120 秒内完成，决策前新库不接收写入。"
+          ],
+          "risks": [
+            "120 秒为本例设定，实际演练不满足时须重新分配窗口。"
+          ],
+          "steps": [
+            "甲冻结写入并开始计时，乙核对增量位点，丙核对余额和记录数。",
+            "180 秒内位点追平且两项核对一致才放行新库，否则恢复旧库写入。",
+            "记录首笔成功写入时间，超过 300 秒即记为演练失败。"
+          ],
+          "open_questions": [],
+          "change_summary": "明确起点、验收指标和回切截止时间。"
+        }
+      }
+    ],
+    "minutes": "# AI Council 会谈纪要\n\n- 会话：`migration`\n- 问题：【离线演示】三人团队迁移数据库，停写最多五分钟。何时必须回滚？\n- 状态：completed\n- 主案作者：n1\n- 最终版本：V2\n- 轮次：2\n\n## 最终方案\n\n从停止接收写入开始计时。第 180 秒仍未通过校验就回切，留出 120 秒恢复。\n\n### 执行步骤\n1. 甲冻结写入并开始计时，乙核对增量位点，丙核对余额和记录数。\n2. 180 秒内位点追平且两项核对一致才放行新库，否则恢复旧库写入。\n3. 记录首笔成功写入时间，超过 300 秒即记为演练失败。\n\n### 前提假设\n- 演练已证明回切或放行新库可在 120 秒内完成，决策前新库不接收写入。\n\n### 风险\n- 120 秒为本例设定，实际演练不满足时须重新分配窗口。\n\n## 收敛过程\n- round 1：必须修改 2，建议 0，分歧 0，改善\n- round 2：必须修改 0，建议 0，分歧 0，改善\n\n---\n"
+  }
+]

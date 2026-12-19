@@ -1,0 +1,45 @@
+name: 报告问题 · Bug report
+description: 提供最小复现步骤和实际现象，帮助定位问题。
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: 请使用虚构的输入。不要粘贴密钥、完整配置、私人对话或未脱敏日志。
+  - type: input
+    id: environment
+    attributes:
+      label: 版本和运行环境
+      placeholder: "例如 v1.3.1 / Windows 11 / Python 3.12 / Chrome"
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: 出现位置
+      options:
+        - Web 界面
+        - 命令行
+        - 安装或升级
+        - 文档或其他
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 最小复现步骤
+      description: 请注明是否能用内置 fake 模型复现。如果只在特定模型上出现，可提供适配器和模型 ID。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期结果
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: 实际结果
+      description: 可附脱敏错误信息。界面问题请补充浏览器窗口宽度和截图。
+    validations:
+      required: true

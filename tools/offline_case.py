@@ -44,16 +44,18 @@ def reply(req: ChatRequest) -> str:
     phase = req.metadata["phase"]
     node = req.metadata["node_id"]
     first = req.metadata["round"] == "1"
+    # In the browser users can also select n2 or n3. In that case n1 reviews both risks.
+    issues = [ISSUES[node]] if node in ISSUES else list(ISSUES.values())
     body: dict[str, object]
     if phase == "P1":
         body = {"proposal": PROPOSALS[node]}
     elif phase == "P3":
-        body = {"issues": [ISSUES[node]] if first else []}
+        body = {"issues": issues if first else []}
     elif phase == "P4":
         if not first:
             body = {"conceded": ["新版明确了时限和回切条件。"]}
         elif req.metadata["idempotency_key"].endswith("#d1"):
-            body = {"still_disputed": [ISSUES[node]]}
+            body = {"still_disputed": issues}
         else:
             body = {"rebuttals": ["计时须含回切，不能把全部 300 秒留给校验。"]}
     elif phase == "P5" and first:

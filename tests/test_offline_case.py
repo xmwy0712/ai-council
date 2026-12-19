@@ -1,5 +1,6 @@
 """End-to-end regression for the public scripted exercise."""
 
+import json
 import sys
 from pathlib import Path
 
@@ -21,3 +22,6 @@ async def test_scripted_migration(rounds: int) -> None:
     verdicts = [e["reply"]["status"] for e in trace if e["key"].startswith("P5:")]
     assert verdicts == ["NEED_REVISION", "PASS"]
     assert "180 秒" in result["minutes"]
+    fixture = Path(__file__).resolve().parents[1] / "docs" / "assets" / "trace.json"
+    published = json.loads(fixture.read_text(encoding="utf-8"))
+    assert result == next(row for row in published if row["debate_rounds"] == rounds)

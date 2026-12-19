@@ -1,16 +1,20 @@
-# AI Council
+# ![](council/web/static/favicon.svg) AI Council
 
-[English](docs/README.en.md) · [快速开始](#快速开始) · [接入真实模型](#接入真实模型) · [使用指南](#使用指南)
+[English](docs/README.en.md) · [快速开始](#快速开始) · [接入真实模型](#接入真实模型) · [离线案例](docs/DEMO.md) · [参与开发](CONTRIBUTING.md)
 
 **让多个模型独立提案，再围绕一份主案交叉评审。** 你可以在浏览器或终端跟进讨论，导出一份包含执行步骤、前提假设、风险和待确认问题的会议纪要。
 
-> **示例问题**
->
-> 三人团队要在两周内迁移数据库，停机时间最多五分钟。请给出迁移步骤、验收指标和回滚条件。
+> **停写最多五分钟，什么时候必须回滚？** 在这场离线演练里，评审追问了一个初稿漏掉的问题——如果校验用完五分钟，谁来给回切留时间？
+
+[![离线演练的终稿和事件时间线，点击查看演练过程](docs/assets/session.png)](docs/DEMO.md)
+
+[看演示动图](docs/assets/session.gif) · [读会谈纪要](docs/assets/minutes.md) · [比较调用次数](docs/DEMO.md#辩论增加多少次调用)
+
+截图来自当前源码，使用预设回答。下方的已发布版本提供通用演示。
 
 ## 快速开始
 
-**Windows** 用户可在 [GitHub Releases](https://github.com/xmwy0712/ai-council/releases) 下载单文件 `ai-council.exe`，或解压 `ai-council-win64.zip` 后运行。需要开始菜单入口时，选择安装器。
+**Windows** 用户可在 [GitHub Releases](https://github.com/xmwy0712/ai-council/releases) 下载单文件 `ai-council.exe`，或解压 `ai-council-win64.zip`。在程序所在目录用 PowerShell 运行 `.\ai-council.exe serve`，再打开[本地界面](http://127.0.0.1:8765)。
 
 **Python 3.11+** 用户可下载 [v1.3.1 的 wheel 安装包](https://github.com/xmwy0712/ai-council/releases/download/v1.3.1/ai_council-1.3.1-py3-none-any.whl)，在虚拟环境中进入下载目录，运行以下命令。PyPI 上的同名包属于另一个项目。
 
@@ -19,7 +23,9 @@ python -m pip install ./ai_council-1.3.1-py3-none-any.whl
 council run "数据库迁移前，怎样验证五分钟内能回滚？"
 ```
 
-首次运行且没有配置文件时，内置的 `fake` 模型会用预设回答演示流程，无需密钥。终端会显示配置来源和会话 ID。看到「确认目标与验收标准」等通用步骤，说明你正在看演示。
+没有配置文件时，内置的 `fake` 模型使用预设回答，无需密钥。终端如提示选择主案，可输入 `n1`。记下会话 ID，稍后可[续跑或导出](#使用指南)。
+
+从源码安装时，在仓库根目录的独立虚拟环境里运行 `python -m pip install .`。当前源码的发行名为 `ai-council-engine`，导入名和命令仍是 `council`。
 
 想在浏览器里操作，运行 `council serve`，再打开 [本地界面](http://127.0.0.1:8765)。你可以暂停会谈、回应裁定者的问题或下载纪要。
 
@@ -60,4 +66,4 @@ council run --config ./config.toml "请审查迁移计划" -f plan.md
 
 **模型清单如何更新？** 默认关闭在线更新。启用后会查询厂商接口，也可能访问公共目录（默认使用 OpenRouter）来补全模型信息。自动发现只补充缺失的模型。
 
-[会谈架构](docs/ARCHITECTURE.md) · [厂商参数](docs/PROVIDERS.md) · [更新日志](CHANGELOG.md) · [持续集成](https://github.com/xmwy0712/ai-council/actions/workflows/ci.yml) · [MIT 许可](LICENSE)
+[反馈问题](https://github.com/xmwy0712/ai-council/issues/new/choose) · [会谈架构](docs/ARCHITECTURE.md) · [厂商参数](docs/PROVIDERS.md) · [更新日志](CHANGELOG.md) · [持续集成](https://github.com/xmwy0712/ai-council/actions/workflows/ci.yml) · [MIT 许可](LICENSE)
