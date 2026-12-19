@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'review/**']
   pull_request:
 
 concurrency:
@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install (editable, dev extras)
-        run: uv sync --extra dev
+        run: uv sync --locked --extra dev
       - name: ruff format
         run: uv run ruff format --check .
       - name: ruff lint
@@ -63,6 +63,7 @@ jobs:
           python - <<'PY'
           import glob, zipfile, tarfile
           wheel = glob.glob("dist/*.whl")[0]
+          assert wheel.startswith("dist/ai_council_engine-"), wheel
           names = set(zipfile.ZipFile(wheel).namelist())
           need = [
               "council/__init__.py",
@@ -80,6 +81,7 @@ jobs:
               if line.startswith("Version:")
           )
           assert "1.3.1" in version, version
+          assert b"Name: ai-council-engine" in zipfile.ZipFile(wheel).read(meta).splitlines()
           with tarfile.open(glob.glob("dist/*.tar.gz")[0]) as t:
               tops = {m.name.split("/", 1)[1].split("/", 1)[0]
                       for m in t.getmembers() if "/" in m.name}
