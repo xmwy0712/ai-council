@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>AI Council · Social preview</title>
+<style>
+  @font-face {
+    font-family: Title;
+    src: url("../council/web/static/fonts/FangZhengDaBiaoSong-GBK-1.ttf");
+  }
+  * { box-sizing: border-box; }
+  body {
+    width: 1280px; height: 640px; margin: 0; overflow: hidden;
+    background: radial-gradient(ellipse 65% 132% at 85% 65%, #254dce 0%, #152f82 51%, #0b193f 100%);
+    color: white; font-family: Arial, sans-serif;
+  }
+  main { position: absolute; left: 90px; top: 100px; }
+  h1 { font-size: 105px; letter-spacing: -5px; margin: 59px 0 18px; line-height: 1; }
+  p { font: 42px/1.4 Title; margin: 0 0 86px; letter-spacing: 2px; }
+  .caption { font: bold 19px/1.2 Arial; letter-spacing: 3px; color: #bbcdfd; }
+  .caption b { color: #72ede0; }
+  aside {
+    position: absolute; top: 79px; left: 718px; padding: 61px; width: 482px; height: 482px;
+    border-radius: 50%; border: solid 1px #b8d0ff73;
+    box-shadow: 0 0 0 60px #a6c6ff0c, 0 0 0 120px #a6c6ff0c, 0 0 0 180px #a6c6ff09;
+  }
+  aside:before, aside:after {
+    content: ""; position: absolute; width: 14px; height: 14px; border-radius: 50%;
+  }
+  aside:before { left: 113px; top: 25px; background: #72ede0; }
+  aside:after { right: 25px; bottom: 113px; background: #f3f7ff; }
+  aside img { width: 100%; height: 100%; filter: drop-shadow(0 18px 30px #04164566); }
+</style>
+<aside><img src="../council/web/static/favicon.svg" alt=""></aside>
+<main>
+  <div class="caption"><b>●</b> &nbsp; MULTI-MODEL DELIBERATION</div>
+  <h1>AI Council</h1>
+  <p>独立提案，交叉评审。</p>
+  <div class="caption">WEB UI &nbsp; · &nbsp; CLI &nbsp; · &nbsp; PYTHON</div>
+</main>
+</html>

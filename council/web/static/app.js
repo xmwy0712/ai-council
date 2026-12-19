@@ -1899,7 +1899,8 @@ function switchLang(lang) {
     // 明暗切换已改到顶栏的太阳/月亮按钮，主题下拉框不再存在
     fetchThemes();
     refreshList();
-    renderRoster();
+    if (SESSION_ID) refreshDigest();
+    else renderRoster();
     renderRosterEditor();
     renderConfigWarnings();
     renderPolicyOptions();

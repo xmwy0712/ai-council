@@ -1,6 +1,7 @@
 // Run only against the temporary server started by the offline demo workflow.
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright-core';
 import { PNG } from 'pngjs';
 import gifenc from 'gifenc';
@@ -32,19 +33,25 @@ try {
     gif.writeFrame(applyPalette(data, palette), width, height, { palette, delay });
   }
   await page.goto(origin, { waitUntil: 'networkidle' });
-  await frame(1500);
+  await frame(1500, 'home');
   await page.locator('.nav-new').click();
   await page.fill('#question', question);
   await page.locator('#btn-start').scrollIntoViewIfNeeded();
-  await frame(2000);
+  await frame(2000, 'question');
   await page.click('#btn-start');
   const pick = page.locator('#ask-body').getByRole('button', { name: 'n1', exact: true });
   await page.waitForSelector('#ask-overlay:not(.hidden)');
-  await frame(2600);
+  await frame(2600, 'select');
   await pick.click();
+  await page.waitForFunction(() => document.querySelector('#timeline').innerText.includes('P6'));
+  await frame(2200, 'revision');
   await page.waitForSelector('#status-chip.completed');
   await page.waitForFunction(() => document.querySelector('#digest-proposal').innerText.includes('180'));
   await page.evaluate(() => window.scrollTo(0, 0));
+  assert.match(await page.innerText('#room-chip'), /R2 .*V2/);
+  assert.match(await page.innerText('#roster'), /^3 .*裁定者/);
+  assert.ok(await page.evaluate(() => document.querySelector('main').getBoundingClientRect().right <
+    document.querySelector('.topbar').getBoundingClientRect().left));
   await frame(4500, 'session');
   gif.finish();
   writeFileSync('demo/session.gif', gif.bytes());
@@ -52,6 +59,15 @@ try {
   await page.click('#btn-export');
   await (await download).saveAs('demo/minutes.md');
   assert.ok(readFileSync('demo/minutes.md', 'utf8').includes('180'));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.screenshot({ path: 'demo/mobile.png', animations: 'disabled' });
+  console.log('Mobile scroll width:', await page.evaluate(() => document.documentElement.scrollWidth));
+
+  const card = await browser.newPage({ viewport: { width: 1280, height: 640 } });
+  await card.goto(pathToFileURL('tools/social-card.html').href);
+  await card.evaluate(() => document.fonts.ready);
+  assert.ok(await card.evaluate(() => document.querySelector('img').naturalWidth > 0));
+  await card.screenshot({ path: 'demo/social.png' });
 } finally {
   await browser.close();
 }

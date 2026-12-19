@@ -7,6 +7,7 @@ on:
       - .github/workflows/demo.yml
       - tools/offline_case.py
       - tools/capture-demo.mjs
+      - tools/social-card.html
       - council/web/static/favicon.svg
 
 permissions:
