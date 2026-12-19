@@ -531,18 +531,20 @@ body { padding-right: calc(var(--rail-w, 60px) + var(--rail-gap, 18px) + 12px); 
 .topbar .seg-btn { width: 48px; min-width: 0; height: 30px; padding: 0 2px; }
 .topbar .chip { width: 48px; padding: 4px 2px; text-align: center; }
 
-/* 窄屏：竖栏会挤占内容宽度，改为底部横条 */
+/* 窄屏上把导航放回文档流，避免遮住会谈正文。 */
 @media (max-width: 720px) {
-  body { padding-right: 0; padding-bottom: 74px; }
+  body { padding-right: 0; }
   .topbar {
-    top: auto;
-    bottom: 12px;
-    right: 50%;
-    transform: translateX(50%);
-    width: auto;
-    flex-direction: row;
+    position: static;
+    margin: 12px auto 0;
+    transform: none;
+    width: fit-content;
+    max-width: 97%;
     max-height: none;
-  } /* 窄屏下分段开关回到横排 */
+  }
+  .top-actions { flex-direction: row; gap: 6px; }
+  #session-question { white-space: normal; overflow-wrap: anywhere; }
+  .layout { row-gap: 16px; }
   .topbar .seg { flex-direction: row; width: auto; }
   .topbar .seg-btn { width: auto; padding: 0 10px; }
   .topbar .chip { width: auto; padding: 4px 12px; }
@@ -865,6 +867,14 @@ html[data-theme-id="high-contrast"] .primary { background: var(--accent); box-sh
 }
 
 /* 阵容行：当前是演示档（fake）时的提示 */
+.demo-hint {
+  margin: 0 0 4px;
+  padding: 8px 12px;
+  background: var(--bg-panel);
+  color: var(--text-dim);
+  border-radius: var(--r-md);
+  font-size: 14px;
+}
 .r-hint {
   flex: 1 1 100%;
   font-size: 12px;

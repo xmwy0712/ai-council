@@ -213,6 +213,10 @@ function renderRosterEditor() {
   const nodes = META.judge_node
     ? [...META.participants, Object.assign({}, META.judge_node, { is_judge: true })]
     : META.participants;
+  const demoHint = h("p", "demo-hint hidden");
+  text(demoHint, t("roster.demo"));
+  host.appendChild(demoHint);
+  const defaults = new Set();
   nodes.forEach((node) => {
     const saved = OVERRIDES[node.id] || {};
     const row = h("div", "roster-row");
@@ -250,7 +254,6 @@ function renderRosterEditor() {
     hint.dataset.i18nTip = "roster.need_key";
     hint.dataset.tip = t("roster.need_key");
     text(hint, t("roster.need_key"));
-    hint.classList.toggle("hidden", usableIds.has(node.model));
     row.appendChild(hint);
     (MODELS ? MODELS.providers : []).forEach((provider) => {
       // 未注入密钥的厂商整组隐藏——选中它只会让会议中途失败
@@ -392,12 +395,17 @@ function renderRosterEditor() {
     modelWrap.appendChild(trigger);
     modelWrap.appendChild(panel);
     refreshTrigger();
-    // 提示显隐按「生效中的选择」算，而不是配置里的原始模型——否则刷新页面后
-    // 覆盖项明明已经选中了真实模型，提示还挂着
-    hint.classList.toggle("hidden", usableIds.has(modelSel.value));
+    // The built-in demo works without a provider. Show one explanation for all fake rows.
+    const updateHint = () => {
+      const demo = !modelSel.value && node.adapter === "fake";
+      if (demo) defaults.add(node.id);
+      else defaults.delete(node.id);
+      demoHint.classList.toggle("hidden", defaults.size === 0);
+      hint.classList.toggle("hidden", demo || usableIds.has(modelSel.value || node.model));
+    };
+    updateHint();
     modelSel.addEventListener("change", () => {
-      // 选中真实模型后提示即时消失；改回不可用模型时提示即时回来
-      hint.classList.toggle("hidden", usableIds.has(modelSel.value));
+      updateHint();
       refreshTrigger();
     });
 
@@ -1361,7 +1369,7 @@ function renderAskButtons(ask) {
   }
 
   box.appendChild(options);
-  box.appendChild(inputs);
+  if (ask.type !== "select") box.appendChild(inputs);
   inputs.appendChild(input);
   inputs.appendChild(send);
   if (ask.type !== "decision") inputs.appendChild(cancel);

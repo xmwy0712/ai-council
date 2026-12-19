@@ -37,10 +37,13 @@ try {
   await page.locator('.nav-new').click();
   await page.fill('#question', question);
   await page.locator('#btn-start').scrollIntoViewIfNeeded();
+  assert.equal(await page.locator('.demo-hint:visible').count(), 1);
+  assert.equal(await page.locator('.r-hint:visible').count(), 0);
   await frame(2000, 'question');
   await page.click('#btn-start');
   const pick = page.locator('#ask-body').getByRole('button', { name: 'n1', exact: true });
   await page.waitForSelector('#ask-overlay:not(.hidden)');
+  await pick.hover();
   await frame(2600, 'select');
   await pick.click();
   await page.waitForFunction(() => document.querySelector('#timeline').innerText.includes('P6'));
@@ -60,8 +63,11 @@ try {
   await (await download).saveAs('demo/minutes.md');
   assert.ok(readFileSync('demo/minutes.md', 'utf8').includes('180'));
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth &&
+    document.querySelector('.topbar').getBoundingClientRect().bottom <=
+    document.querySelector('.session-head').getBoundingClientRect().top));
   await page.screenshot({ path: 'demo/mobile.png', animations: 'disabled' });
-  console.log('Mobile scroll width:', await page.evaluate(() => document.documentElement.scrollWidth));
 
   const card = await browser.newPage({ viewport: { width: 1280, height: 640 } });
   await card.goto(pathToFileURL('tools/social-card.html').href);
