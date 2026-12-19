@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" rx="7" fill="#2563eb"/>
-  <circle cx="16" cy="9.5" r="4" fill="#ffffff"/>
-  <circle cx="9.5" cy="22" r="4" fill="#ffffff"/>
-  <circle cx="22.5" cy="22" r="4" fill="#ffffff"/>
+  <title>AI Council</title>
+  <rect width="32" height="32" rx="8" fill="#2048cd"/>
+  <path id="voice" fill="#fff" d="M16 3.5a5 5 0 0 1 5 5v6l-4.1-1.1A5 5 0 1 1 16 3.5Z"/>
+  <path fill="#72ede0" transform="rotate(120 16 16)" d="M16 3.5a5 5 0 0 1 5 5v6l-4.1-1.1A5 5 0 1 1 16 3.5Z"/>
+  <path fill="#b7caff" transform="rotate(240 16 16)" d="M16 3.5a5 5 0 0 1 5 5v6l-4.1-1.1A5 5 0 1 1 16 3.5Z"/>
 </svg>

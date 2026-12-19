@@ -1,0 +1,44 @@
+name: Offline demo
+on:
+  workflow_dispatch:
+  push:
+    branches: ['review/**']
+    paths:
+      - .github/workflows/demo.yml
+      - tools/offline_case.py
+      - tools/capture-demo.mjs
+      - council/web/static/favicon.svg
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Install isolated demo dependencies
+        run: |
+          uv sync --locked --no-dev
+          npm install --ignore-scripts --no-save --package-lock=false --no-audit --no-fund playwright-core@1.55.0 pngjs@7.0.0 gifenc@1.0.3
+      - name: Compare scripted calls and capture the local Web UI
+        run: |
+          mkdir demo
+          .venv/bin/python -m tools.offline_case > demo/trace.json
+          .venv/bin/python -m tools.offline_case --serve &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8765/api/meta -o /dev/null
+          node tools/capture-demo.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-demo
+          path: demo/
+          if-no-files-found: error
+          retention-days: 7
