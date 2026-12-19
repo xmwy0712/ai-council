@@ -189,17 +189,17 @@ function nodeLabel(node) {
   return base;
 }
 
-function renderRoster() {
+function renderRoster(digest = {}) {
   const host = $("roster");
   if (!host || !META) return;
-  const nodes = META.judge_node
-    ? [...META.participants, Object.assign({}, META.judge_node, { is_judge: true })]
-    : META.participants;
-  const names = nodes.map((n) => nodeLabel(n) + (n.is_judge ? " ⚖" : "")).join("、");
-  const judge = META.judge_node
-    ? " · " + t("meta.judge").replace("{name}", META.judge_node.display || META.judge_node.id)
-    : "";
-  text(host, t("meta.roster").replace("{n}", String(nodes.length)).replace("{names}", names) + judge);
+  // Session overrides can reduce the roster. The judge has its own label.
+  const ids = digest.participants ?? META.participants.map(n => n.id);
+  const names = ids.map(id => META.participants.find(n => n.id === id)?.display || id);
+  const judgeId = "judge" in digest ? digest.judge : META.judge;
+  const judgeName = judgeId === META.judge_node?.id ? META.judge_node?.display : judgeId;
+  const judge = judgeId ? " · " + t("meta.judge").replace("{name}", judgeName || judgeId) : "";
+  text(host, t("meta.roster").replace("{n}", String(ids.length))
+    .replace("{names}", names.join(LANG === "zh" ? "、" : ", ")) + judge);
 }
 
 function closePanels() {
@@ -828,6 +828,7 @@ function scheduleDigestRefresh() {
 }
 
 function renderDigest(d) {
+  renderRoster(d);
   text($("session-question"), d.question || "—");
   const status = d.status || "starting";
   const chip = $("status-chip");

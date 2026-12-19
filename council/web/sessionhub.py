@@ -99,7 +99,7 @@ def state_digest(state: SessionState, meta: SessionMeta | None) -> dict[str, Any
         "question": state.question,
         "status": state.status.value,
         "phase": state.phase,
-        "round": state.round_index + 1,
+        "round": max(1, state.round_index),  # P3 starts at 1. P0–P2 have no review yet.
         "version": state.version,
         "selected": state.selected,
         "proposal": _proposal_snapshot(state),

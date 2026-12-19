@@ -67,6 +67,7 @@ def test_happy_path_create_stream_export(tmp_path: Path) -> None:
         detail = _wait(client, session_id, "completed")
         assert detail["proposal"] is not None
         assert detail["calls_done"] > 0
+        assert detail["round"] == detail["rounds"] == 1
 
         events = client.get(f"/api/sessions/{session_id}/events").json()["events"]
         kinds = {event["type"] for event in events}
