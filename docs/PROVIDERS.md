@@ -1,4 +1,6 @@
-# PROVIDERS.md — 厂商参数核实表
+# 厂商参数核实表
+
+[首页](../README.md) · [会谈架构](ARCHITECTURE.md) · [模型注册表](../council/registry/) · [配置示例](../config.example.toml)
 
 **规则：本文件是「先查文档再写代码」的落点。** 任何模型 ID、参数名、取值范围、CLI 参数，必须能追溯到下面的官方文档链接与核实日期；查不到的进 TODO，**绝不允许凭记忆填写**。编辑注册表 `council/registry/*.toml` 时，必须同步更新本表。
 
@@ -97,7 +99,6 @@ TODO：官方是否有直接控制思考预算的 CLI 参数（本次未取到�
 
 收录（11 条）：Gemini 3.8 Flash（High/Medium/Low）、Gemini 3.7 Flash（High/Medium/Low）、Gemini 3.6 Flash（High/Medium/Low）、Gemini 3.1 Pro（High/Low）。3.8 Flash 于 2026-09-02 进入 Antigravity 并成为托管代理默认模型；3.5 Flash 与 Claude 4.6 条目已被官方清单移除，不再收录。
 
-## 
 ## DeepSeek（`deepseek`，adapter = openai_api）
 
 来源：<https://api-docs.deepseek.com>（核实 2026-09-06）
@@ -112,7 +113,6 @@ TODO：官方是否有直接控制思考预算的 CLI 参数（本次未取到�
 
 旧 `deepseek-chat` / `deepseek-reasoner` 及带日期的快照 id 均已下线，不收录。
 
-## 
 ## Moonshot Kimi（`moonshot`，adapter = openai_api）
 
 来源：<https://platform.moonshot.cn/docs/pricing/chat>（核实 2026-09-05）
