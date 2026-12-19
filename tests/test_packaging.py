@@ -18,7 +18,7 @@ from council.web.server import create_app
 
 
 def test_distribution_version_matches_package_attr() -> None:
-    installed = importlib.metadata.version("ai-council")
+    installed = importlib.metadata.version("ai-council-engine")
     assert installed == council.__version__ == "1.3.1"
 
 

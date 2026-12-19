@@ -7,7 +7,7 @@ resolution-markers = [
 ]
 
 [[package]]
-name = "ai-council"
+name = "ai-council-engine"
 source = { editable = "." }
 dependencies = [
     { name = "fastapi" },

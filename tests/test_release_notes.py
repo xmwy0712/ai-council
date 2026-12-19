@@ -53,6 +53,14 @@ def test_build_always_has_install_block_and_link() -> None:
         assert "完整变更对比" in notes or "全部提交" in notes, ver
 
 
+def test_install_uses_release_wheel_and_preserves_old_asset_names() -> None:
+    for ver, stem in [("1.3.1", "ai_council"), ("1.3.2", "ai_council_engine")]:
+        notes = build(f"v{ver}", "Test release")
+        assert f"python -m pip install ./{stem}-{ver}-py3-none-any.whl" in notes
+        assert f"{stem}-{ver}.tar.gz" in notes
+        assert "pip install ai-council" not in notes
+
+
 def test_compare_link_points_at_the_real_previous_tag() -> None:
     """对比链接的前一版必须是真实存在的次新版本。
 

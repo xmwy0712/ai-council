@@ -3,7 +3,7 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "ai-council"
+name = "ai-council-engine"
 dynamic = ["version"]
 description = "Multi-vendor AI council: structured deliberation that converges on one executable plan."
 readme = "README.md"
@@ -57,7 +57,7 @@ packages = ["council"]
 # automatically — no force-include (that would double-add every asset).
 
 [tool.hatch.build.targets.sdist]
-include = ["council", "tests", "docs", "README.md", "LICENSE"]
+include = ["council", "tests", "docs", "README.md", "LICENSE", "config.example.toml", "CHANGELOG.md", "CONTRIBUTING.md", "tools"]
 
 [tool.hatch.version]
 path = "council/__init__.py"

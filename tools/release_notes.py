@@ -33,11 +33,11 @@ INSTALL_BLOCK = """---
 | `ai-council.exe` | Windows 单文件，下载即用（无需 Python） |
 | `ai-council-win64.zip` | Windows 解压即用，启动更快 |
 | `AI-Council-Setup-<ver>.exe` | Windows 用户级安装器，带开始菜单图标 |
-| `ai_council-<ver>-py3-none-any.whl` | `uv pip install <file>` 或 `pip install <file>` |
-| `ai_council-<ver>.tar.gz` | 源码发行包 |
+| `ai_council_engine-<ver>-py3-none-any.whl` | `uv pip install <file>` 或 `pip install <file>` |
+| `ai_council_engine-<ver>.tar.gz` | 源码发行包 |
 
 ```bash
-uv pip install ai-council        # 从 PyPI 安装
+python -m pip install ./ai_council_engine-<ver>-py3-none-any.whl
 council run "你的问题"            # 首场无需密钥，内置 fake 适配器
 council serve                    # 浏览器界面 http://127.0.0.1:8765
 ```
@@ -219,7 +219,11 @@ def build(version: str, body: str) -> str:
     else:
         parts.append(f"## v{ver}\n\n{body}")
 
-    parts.append(INSTALL_BLOCK.rstrip())
+    # 旧版 Release 使用原来的发行包名，命令行入口始终为 council。
+    install = INSTALL_BLOCK.replace("<ver>", ver)
+    if re.fullmatch(r"\d+\.\d+\.\d+", ver) and tuple(map(int, ver.split("."))) <= (1, 3, 1):
+        install = install.replace("ai_council_engine-", "ai_council-")
+    parts.append(install.rstrip())
     # 前一版优先查真实 tag；仓库无 tag（如 CI 检出）时回退到 CHANGELOG 的版本列表
     prev = _prev_tag(ver) or _prev_from_changelog(ver)
     if prev:
