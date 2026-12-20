@@ -1166,13 +1166,14 @@ class CouncilEngine:
         head-less CLI nobody can, so we persist the breakpoint and raise
         :class:`SessionPaused` — the operator continues with ``council resume``.
         """
+        # Clear before publishing PAUSED, not after: a sink that calls resume()
+        # on PAUSED would otherwise have its signal erased by the later clear
+        # (clearing still makes `policy = pause` freeze instead of passing).
+        self._pause.clear()
         await self._emit(
             EventType.SESSION_STATUS,
             SessionStatusChanged(status=SessionStatus.PAUSED.value, reason=reason),
         )
-        # Freeze for real: without clearing the gate, an already-set event lets
-        # the wait return instantly and `policy = pause` would never pause.
-        self._pause.clear()
         try:
             await asyncio.wait_for(self._pause.wait(), timeout=self._resume_timeout_s)
         except TimeoutError:

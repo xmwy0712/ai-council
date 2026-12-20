@@ -212,6 +212,48 @@ async def test_pause_policy_really_freezes(tmp_path) -> None:
     assert final.status is SessionStatus.COMPLETED
 
 
+async def test_pause_and_wait_keeps_resume_issued_from_paused_sink(tmp_path) -> None:
+    """resume() called while PAUSED is being published must not be lost to a
+    later clear of the pause gate."""
+    config = cfg(participants=3)
+    config.failure.policy = "pause"
+    failures = {"n1": [CouncilError(ErrorKind.AUTH, "密钥无效", node_id="n1")]}
+    engine: CouncilEngine | None = None
+    resume_calls = 0
+
+    async def resume_on_paused(event: Any) -> None:
+        nonlocal resume_calls
+        if (
+            event.type is EventType.SESSION_STATUS
+            and event.payload.status == SessionStatus.PAUSED.value
+        ):
+            resume_calls += 1
+            assert engine is not None
+            engine.resume()
+
+    harness = await make_engine(
+        tmp_path,
+        config=config,
+        failures=failures,
+        sink=resume_on_paused,
+        resume_timeout_s=0.05,
+    )
+    engine = harness.engine
+    state = await harness.engine.run("s1", "问题")
+
+    assert state.status is SessionStatus.COMPLETED
+    assert resume_calls == 1
+    assert set(state.proposals) == {"n1", "n2", "n3"}
+    n1_calls = [
+        event.type
+        for event in harness.events
+        if event.type in (EventType.CALL_FAILED, EventType.CALL_COMPLETED)
+        and event.payload.node_id == "n1"
+        and event.payload.phase == "P1"
+    ]
+    assert n1_calls == [EventType.CALL_FAILED, EventType.CALL_COMPLETED]
+
+
 # ------------------------------------------------------------- interventions
 
 
